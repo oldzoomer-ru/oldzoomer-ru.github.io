@@ -6,7 +6,7 @@ interface SectionCardProps {
   items: SectionItem[];
 }
 
-export default function SectionCard({ items }: SectionCardProps) {
+export default function SectionCard({ items }: Readonly<SectionCardProps>) {
   return (
     <div className="adwaita-card">
       {items.map((item, index) => (
