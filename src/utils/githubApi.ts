@@ -22,12 +22,16 @@ export async function fetchProfile(): Promise<GitHubProfile> {
 }
 
 export async function fetchProfileReadme(): Promise<string> {
-  const data = await fetchJson<any>(`${GITHUB_API_BASE}/repos/${USERNAME}/${USERNAME}/readme`);
-  if (!data?.content) return '';
-  if (data.encoding === 'base64') {
-    return atob(data.content);
+  const response = await fetch(`${GITHUB_API_BASE}/repos/${USERNAME}/${USERNAME}/readme`, {
+    headers: {
+      'Accept': 'application/vnd.github.raw+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+    },
+  });
+  if (!response.ok) {
+    throw new Error(`GitHub API error: HTTP ${response.status}`);
   }
-  return data.content;
+  return response.text();
 }
 
 export async function fetchAllRepos(): Promise<GitHubRepo[]> {
