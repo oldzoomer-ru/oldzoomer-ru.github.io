@@ -18,21 +18,22 @@ export default function MainView() {
   const displayData = toDisplayData(data);
 
   return (
-    <div className="content-container">
+    <>
       <Header fullName={displayData.fullName} />
       <Navigation />
+      <div className="content-container">
+        {/* Profile info */}
+        <div className="adwaita-sub-header">
+          {displayData.bio && <p className="adwaita-bio">{displayData.bio}</p>}
+          {displayData.contactInfo && (
+            <p className="adwaita-contacts">{displayData.contactInfo}</p>
+          )}
+        </div>
 
-      {/* Profile info */}
-      <div className="adwaita-sub-header">
-        {displayData.bio && <p className="adwaita-bio">{displayData.bio}</p>}
-        {displayData.contactInfo && (
-          <p className="adwaita-contacts">{displayData.contactInfo}</p>
-        )}
+        <Sections title="About" items={displayData.profileReadme} />
+        <Sections title="Activity" items={displayData.activity} />
+        <StatsCard profile={data.profile} />
       </div>
-
-      <Sections title="About" items={displayData.profileReadme} />
-      <Sections title="Activity" items={displayData.activity} />
-      <StatsCard profile={data.profile} />
-    </div>
+    </>
   );
 }

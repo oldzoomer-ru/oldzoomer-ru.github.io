@@ -1,8 +1,8 @@
 .content-container {
-  max-width: 680px;
+  max-width: 90%;
   margin: 0 auto;
   overflow-y: auto;
-  padding: 0 16px !important;
+  padding: 0 !important;
 }
 
 .adwaita-sub-header {

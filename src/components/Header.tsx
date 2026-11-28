@@ -4,11 +4,10 @@ interface HeaderProps {
   fullName: string;
 }
 
-export default function Header({ fullName }: HeaderProps) {
+export default function Header({ fullName }: Readonly<HeaderProps>) {
   return (
     <header className="adwaita-header-bar">
       <h1 className="adwaita-window-title">{fullName}</h1>
-      <div className="adwaita-window-controls" />
     </header>
   );
 }

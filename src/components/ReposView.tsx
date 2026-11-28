@@ -17,12 +17,13 @@ export default function ReposView() {
   const displayData = toDisplayData(data);
 
   return (
-    <div className="content-container">
+    <>
       <Header fullName={displayData.fullName} />
       <Navigation />
-
-      <Sections title="Repositories" items={displayData.allRepos} />
-      <Sections title="Gists" items={displayData.gists} />
-    </div>
+      <div className="content-container">
+        <Sections title="Repositories" items={displayData.allRepos} />
+        <Sections title="Gists" items={displayData.gists} />
+      </div>
+    </>
   );
 }
