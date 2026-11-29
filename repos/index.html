@@ -1,0 +1,49 @@
+---
+layout: repos
+title: Repositories & Gists — oldzoomer.ru
+---
+{% assign g = site.data.github %}
+
+{% if g.allRepos and g.allRepos.size > 0 %}
+<div class="adwaita-pref-group">
+  <h2 class="adwaita-pref-group-title">Repositories</h2>
+  <div class="adwaita-card">
+    {% for item in g.allRepos %}
+    <div class="adwaita-row">
+      <div class="adwaita-row-content">
+        <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer" class="adwaita-row-title">{{ item.title }}</a>
+        {% if item.subtitle %}<div class="adwaita-row-subtitle">{{ item.subtitle }}</div>{% endif %}
+        {% if item.description %}<div class="adwaita-row-description">{{ item.description }}</div>{% endif %}
+        {% if item.highlights and item.highlights.size > 0 %}
+        <ul class="adwaita-row-highlights">
+          {% for h in item.highlights %}<li>{{ h }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+{% if g.gists and g.gists.size > 0 %}
+<div class="adwaita-pref-group">
+  <h2 class="adwaita-pref-group-title">Gists</h2>
+  <div class="adwaita-card">
+    {% for item in g.gists %}
+    <div class="adwaita-row">
+      <div class="adwaita-row-content">
+        <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer" class="adwaita-row-title">{{ item.title }}</a>
+        {% if item.subtitle %}<div class="adwaita-row-subtitle">{{ item.subtitle }}</div>{% endif %}
+        {% if item.description %}<div class="adwaita-row-description">{{ item.description }}</div>{% endif %}
+        {% if item.highlights and item.highlights.size > 0 %}
+        <ul class="adwaita-row-highlights">
+          {% for h in item.highlights %}<li>{{ h }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}

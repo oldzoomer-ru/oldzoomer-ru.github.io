@@ -17,20 +17,19 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: 'npm'
 
-      - name: Install dependencies
-        run: npm ci
+      - name: Fetch GitHub data
+        run: node scripts/fetch-github-data.js
 
-      - name: Type check
-        run: npx tsc --noEmit
+      - name: Build with Jekyll
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
 
-      - name: Build
-        run: npm run build
-
-      - name: Check dist size
+      - name: Check build output
         run: |
-          SIZE=$(du -sk dist/ | cut -f1)
+          SIZE=$(du -sk _site/ | cut -f1)
           echo "Build size: ${SIZE} KB"
           if [ "$SIZE" -gt 2048 ]; then
             echo "::warning::Build size exceeds 2MB ($SIZE KB). Consider optimizing."

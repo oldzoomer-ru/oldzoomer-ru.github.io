@@ -1,74 +1,90 @@
-# oldzoomer.ru — Pure React Portfolio
+# oldzoomer.ru — Jekyll Static Portfolio
 
-Static portfolio website for Egor Gavrilov (Java Developer), rebuilt from Vaadin to pure React.
+Static portfolio website for Egor Gavrilov (Java Developer), rebuilt from React to Jekyll for pure static generation on CI/CD.
 
 ## Features
 
-- **Client-side only** — all data is fetched from GitHub API directly in the browser
-- **No API tokens required** — uses public GitHub API endpoints (60 req/hr limit)
+- **Static site generation** — all data fetched at build time via a Node.js pre-build script
+- **GitHub Pages deployment** — uses `jekyll-build-pages` action for fast, reliable builds
 - **GNOME Adwaita theme** — Libadwaita-inspired design with dark mode support
 - **Responsive** — works on mobile and desktop
 - **Cantarell font** — matching the original Vaadin version
+- **SEO-optimized** — full meta tags, structured data (JSON-LD), sitemap
 
 ## Tech Stack
 
-- **React 19** + TypeScript
-- **Vite** — fast build tool
-- **React Router** — client-side routing
-- **react-markdown** — README rendering
+- **Jekyll** — static site generator
+- **kramdown** — Markdown parser (GitHub Flavored Markdown)
+- **Node.js** — pre-build script to fetch GitHub API data
+- **GitHub Pages** — hosting and CI/CD
 - **Adwaita CSS** — GNOME-style theming
 
-## Development
+## Build Process
 
-```bash
-npm install
-npm run dev
+```text
+CI Trigger → fetch-github-data.js → Jekyll Build → GitHub Pages Deploy
 ```
 
-## Build for production
+1. `scripts/fetch-github-data.js` fetches profile, repos, gists, activity, and README from GitHub API
+2. Data is saved to `_data/github.json`
+3. Jekyll builds static HTML from `_layouts/` and `index.html` using Liquid templates
+4. Output goes to `_site/` and is deployed to GitHub Pages
+
+## Local Testing
 
 ```bash
-npm run build
+# Install Jekyll (requires Ruby 3.0+)
+gem install jekyll bundler
+
+# Build
+bundle exec jekyll build --source . --destination _site --config _config.yml
+
+# Preview locally
+bundle exec jekyll serve --source . --destination _site --livereload --config _config.yml
 ```
 
-Output will be in `dist/` — serve these static files with any HTTP server.
+Or run the data fetcher manually:
 
-## Deployment on Keenetic (Entware)
+```bash
+node scripts/fetch-github-data.js
+bundle exec jekyll build
+```
 
-1. Build: `npm run build`
-2. Copy `dist/` to your router's web server directory
-3. Or use Entware's nginx:
-   ```
-   nginx -c /opt/etc/nginx/nginx.conf
-   ```
-   Point `root` to the `dist/` folder.
+## Structure
+
+```text
+├── _config.yml          # Jekyll configuration
+├── _layouts/            # HTML templates
+│   ├── default.html     # Home page layout
+│   └── repos.html       # Repos page layout
+├── _includes/           # Reusable partials
+│   ├── header.html
+│   └── navigation.html
+├── _data/               # Pre-fetched GitHub data (generated)
+│   └── github.json
+├── assets/
+│   └── css/
+│       └── style.css    # Combined Adwaita theme CSS
+├── fonts/               # Cantarell font
+│   └── Cantarell-VF.otf
+├── scripts/
+│   └── fetch-github-data.js  # GitHub API data fetcher
+├── repos/
+│   └── index.html       # Repositories & Gists page
+├── index.html           # Home page
+├── robots.txt
+├── sitemap.xml
+└── README.md
+```
+
+## CI/CD
+
+- **CI** — validates build on push/PR
+- **PR Check** — validates build on pull requests
+- **Deploy** — builds and deploys to GitHub Pages on push to master/main
 
 ## GitHub API Rate Limits
 
 Public GitHub API allows 60 requests/hour without authentication.
-For higher limits, add a personal access token via environment variable (not needed for basic usage).
-
-## Structure
-
-```
-src/
-  components/     # React UI components
-    Header.tsx
-    Navigation.tsx
-    MainView.tsx
-    ReposView.tsx
-    Sections.tsx
-    SectionCard.tsx
-    StatsCard.tsx
-    MarkdownRenderer.tsx
-    Loading.tsx
-    Error.tsx
-  hooks/
-    useGitHubData.ts
-  types/
-    github.ts
-  utils/
-    githubApi.ts      # GitHub API client (no auth)
-    displayService.ts # Data transformation
-    helpers.ts        # Date formatting
-```
+The pre-build script runs in CI where this is sufficient (one build = one set of requests).
+For higher limits, add a personal access token via CI secrets.

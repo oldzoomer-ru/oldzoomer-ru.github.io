@@ -1,77 +1,82 @@
-<!DOCTYPE html>
-<html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <title>Egor Gavrilov — Java Developer | Portfolio & GitHub Projects</title>
-    <meta name="description" content="Egor Gavrilov is a Java developer specializing in Spring Boot and Vaadin. View his portfolio, GitHub repositories, and technical skills at oldzoomer.ru." />
-    <meta name="author" content="Egor Gavrilov" />
-    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-    <link rel="canonical" href="https://oldzoomer.ru/" />
-    <meta name="language" content="Russian, English" />
-    <meta property="og:locale" content="ru_RU" />
-    <meta property="og:locale:alternate" content="en_US" />
-    <meta property="og:title" content="Egor Gavrilov — Java Developer Portfolio" />
-    <meta property="og:description" content="Java developer portfolio: GitHub repositories, projects, skills, and statistics." />
-    <meta property="og:type" content="profile" />
-    <meta property="og:url" content="https://oldzoomer.ru/" />
-    <meta property="og:site_name" content="oldzoomer.ru" />
-    <meta property="og:image" content="https://avatars.githubusercontent.com/u/109093646?v=4" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Egor Gavrilov — Java Developer" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Egor Gavrilov — Java Developer Portfolio" />
-    <meta name="twitter:description" content="Java developer portfolio: GitHub repositories, projects, skills, and statistics." />
-    <meta name="twitter:image" content="https://avatars.githubusercontent.com/u/109093646?v=4" />
-    <link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin />
-    <link rel="preconnect" href="https://api.github.com" crossorigin />
-    <link rel="dns-prefetch" href="https://avatars.githubusercontent.com" />
-    <link rel="dns-prefetch" href="https://api.github.com" />
-    <link rel="icon" type="image/png" sizes="32x32" href="https://avatars.githubusercontent.com/u/109093646?v=4&s=32" />
-    <link rel="apple-touch-icon" sizes="180x180" href="https://avatars.githubusercontent.com/u/109093646?v=4&s=180" />
-    <script type="application/ld+json" id="person-structured-data">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Egor Gavrilov",
-      "alternateName": ["oldzoomer", "Егор Гаврилов"],
-      "url": "https://oldzoomer.ru/",
-      "image": "https://avatars.githubusercontent.com/u/109093646?v=4",
-      "jobTitle": "Java Developer",
-      "description": "Egor Gavrilov is a Java developer based in Kstovo, Russia. He specializes in Spring Boot and Vaadin. His portfolio showcases GitHub repositories, projects, and technical skills.",
-      "knowsAbout": ["Java", "Spring Boot", "Vaadin", "Docker", "Git", "REST API", "Microservices"],
-      "address": { "@type": "PostalAddress", "addressLocality": "Kstovo", "addressRegion": "Nizhny Novgorod Oblast", "addressCountry": "RU" },
-      "sameAs": ["https://github.com/oldzoomer-ru"]
-    }
-    </script>
-    <script type="application/ld+json" id="website-structured-data">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "oldzoomer.ru",
-      "url": "https://oldzoomer.ru/",
-      "description": "Portfolio website of Java developer Egor Gavrilov, featuring GitHub repositories, projects, and skills.",
-      "inLanguage": ["ru", "en"],
-      "author": { "@type": "Person", "name": "Egor Gavrilov" }
-    }
-    </script>
-    <script type="application/ld+json" id="faq-structured-data">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        { "@type": "Question", "name": "Who is Egor Gavrilov?", "acceptedAnswer": { "@type": "Answer", "text": "Egor Gavrilov (online alias: oldzoomer) is a Java developer based in Kstovo, Russia. He specializes in backend development with Spring Boot and web applications with Vaadin." } },
-        { "@type": "Question", "name": "What technologies does Egor Gavrilov use?", "acceptedAnswer": { "@type": "Answer", "text": "Egor Gavrilov works with Java, Spring Boot, Vaadin, Docker, Git, REST APIs, and microservices architecture." } },
-        { "@type": "Question", "name": "Where can I see Egor Gavrilov's projects?", "acceptedAnswer": { "@type": "Answer", "text": "Egor Gavrilov's projects are available on GitHub at github.com/oldzoomer-ru. His portfolio website at oldzoomer.ru displays live data from his GitHub account including repositories, gists, and activity." } },
-        { "@type": "Question", "name": "What is oldzoomer.ru?", "acceptedAnswer": { "@type": "Answer", "text": "oldzoomer.ru is the portfolio website of Java developer Egor Gavrilov. It displays real-time data from his GitHub account, including repositories, projects, skills, and statistics. The site fetches data directly from the GitHub API." } }
-      ]
-    }
-    </script>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+---
+layout: default
+---
+{% assign g = site.data.github %}
+
+<div class="adwaita-sub-header">
+  {% if g.profile.bio %}<p class="adwaita-bio">{{ g.profile.bio }}</p>{% endif %}
+  {% if g.contactInfo %}<p class="adwaita-contacts">{{ g.contactInfo }}</p>{% endif %}
+</div>
+
+{% if g.profileReadme and g.profileReadme.size > 0 %}
+<div class="adwaita-pref-group">
+  <h2 class="adwaita-pref-group-title">About</h2>
+  <div class="adwaita-card">
+    {% for item in g.profileReadme %}
+    <div class="adwaita-row">
+      <div class="adwaita-row-content">
+        <h3 class="adwaita-row-title">{{ item.title }}</h3>
+        {% if item.description %}
+        <div class="adwaita-row-description">
+          {{ item.description | markdownify }}
+        </div>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+{% if g.activity and g.activity.size > 0 %}
+<div class="adwaita-pref-group">
+  <h2 class="adwaita-pref-group-title">Activity</h2>
+  <div class="adwaita-card">
+    {% for item in g.activity %}
+    <div class="adwaita-row">
+      <div class="adwaita-row-content">
+        {% if item.url %}
+        <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer" class="adwaita-row-title">{{ item.title }}</a>
+        {% else %}
+        <h3 class="adwaita-row-title">{{ item.title }}</h3>
+        {% endif %}
+        {% if item.subtitle %}<div class="adwaita-row-subtitle">{{ item.subtitle }}</div>{% endif %}
+        {% if item.description %}<div class="adwaita-row-description">{{ item.description }}</div>{% endif %}
+        {% if item.highlights and item.highlights.size > 0 %}
+        <ul class="adwaita-row-highlights">
+          {% for h in item.highlights %}<li>{{ h }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+<div class="adwaita-pref-group">
+  <h2 class="adwaita-pref-group-title">Statistics</h2>
+  <div class="adwaita-metrics-card">
+    <div class="adwaita-metrics-row">
+      <div class="adwaita-metric">
+        <p class="adwaita-metric-value">{{ g.profile.public_repos }}</p>
+        <p class="adwaita-metric-label">Repos</p>
+      </div>
+      <div class="adwaita-metric">
+        <p class="adwaita-metric-value">{{ g.profile.followers }}</p>
+        <p class="adwaita-metric-label">Followers</p>
+      </div>
+      <div class="adwaita-metric">
+        <p class="adwaita-metric-value">{{ g.profile.following }}</p>
+        <p class="adwaita-metric-label">Following</p>
+      </div>
+      <div class="adwaita-metric">
+        <p class="adwaita-metric-value">{{ g.profile.public_gists }}</p>
+        <p class="adwaita-metric-label">Gists</p>
+      </div>
+    </div>
+    <p class="adwaita-bio" style="text-align: center; margin-top: 16px;">
+      On GitHub since {{ g.profile.created_at | split: '-' | first }}
+    </p>
+  </div>
+</div>

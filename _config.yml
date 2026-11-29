@@ -1,0 +1,50 @@
+# Jekyll configuration for oldzoomer.ru
+# Static portfolio site — GitHub Pages compatible
+
+title: Egor Gavrilov — Java Developer
+description: Java developer specializing in Spring Boot and Vaadin. View portfolio, GitHub repositories, and technical skills.
+url: "https://oldzoomer.ru"
+baseurl: ""
+author: Egor Gavrilov
+locale: en_US
+
+# Build settings
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+# GitHub Pages compatible — no custom plugins
+# Data is pre-fetched by a Node.js script in CI and stored in _data/github.json
+
+# Exclude files/dirs from build
+exclude:
+  - node_modules/
+  - package.json
+  - package-lock.json
+  - tsconfig.json
+  - vite.config.ts
+  - src/
+  - public/
+  - Dockerfile
+  - nginx.conf
+  - .github/
+  - README.md
+  - CHANGELOG.md
+  - .gitignore
+  - .dockerignore
+
+# Plugins (GitHub Pages compatible)
+plugins:
+  - jekyll-sitemap
+
+# Default frontmatter
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: "default"
+  - scope:
+      path: "repos"
+    values:
+      layout: "repos"

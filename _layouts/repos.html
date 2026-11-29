@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>{{ page.title | default: site.title }}</title>
+    <meta name="description" content="{{ site.description }}" />
+    <meta name="author" content="{{ site.author }}" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <link rel="canonical" href="{{ site.url }}{{ page.url | replace:'index.html','' }}" />
+    <meta name="language" content="Russian, English" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:title" content="{{ page.title | default: site.title }}" />
+    <meta property="og:description" content="{{ site.description }}" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content="{{ site.url }}{{ page.url | replace:'index.html','' }}" />
+    <meta property="og:site_name" content="oldzoomer.ru" />
+    <meta property="og:image" content="https://avatars.githubusercontent.com/u/109093646?v=4" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Egor Gavrilov — Java Developer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{ page.title | default: site.title }}" />
+    <meta name="twitter:description" content="{{ site.description }}" />
+    <meta name="twitter:image" content="https://avatars.githubusercontent.com/u/109093646?v=4" />
+    <link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin />
+    <link rel="dns-prefetch" href="https://avatars.githubusercontent.com" />
+    <link rel="icon" type="image/png" sizes="32x32" href="https://avatars.githubusercontent.com/u/109093646?v=4&s=32" />
+    <link rel="apple-touch-icon" sizes="180x180" href="https://avatars.githubusercontent.com/u/109093646?v=4&s=180" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Egor Gavrilov",
+      "alternateName": ["oldzoomer", "Егор Гаврилов"],
+      "url": "{{ site.url }}/",
+      "image": "https://avatars.githubusercontent.com/u/109093646?v=4",
+      "jobTitle": "Java Developer",
+      "description": "Egor Gavrilov is a Java developer based in Kstovo, Russia.",
+      "knowsAbout": ["Java", "Spring Boot", "Vaadin", "Docker", "Git", "REST API", "Microservices"],
+      "address": { "@type": "PostalAddress", "addressLocality": "Kstovo", "addressRegion": "Nizhny Novgorod Oblast", "addressCountry": "RU" },
+      "sameAs": ["https://github.com/oldzoomer-ru"]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "oldzoomer.ru",
+      "url": "{{ site.url }}",
+      "description": "Portfolio website of Java developer Egor Gavrilov.",
+      "inLanguage": ["ru", "en"],
+      "author": { "@type": "Person", "name": "Egor Gavrilov" }
+    }
+    </script>
+    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}" />
+  </head>
+  <body>
+    {% include header.html %}
+    {% include navigation.html %}
+    <div class="content-container">
+      {{ content }}
+    </div>
+  </body>
+</html>
