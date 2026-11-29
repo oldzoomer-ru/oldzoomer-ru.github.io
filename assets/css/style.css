@@ -115,6 +115,8 @@ body {
   font-size: 15px;
   line-height: 1.5;
   color: var(--adwaita-text);
+}
+
 /* Cards */
 .adwaita-card {
   background-color: var(--adwaita-card-bg);
@@ -325,9 +327,6 @@ body {
 .retry-btn:hover {
   border-color: var(--adwaita-accent);
   color: var(--adwaita-accent);
-}
-
-  margin: 0;
 }
 
 /* Sections */
